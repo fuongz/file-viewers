@@ -84,14 +84,25 @@ function VirtualRowComponent({
 				data-ctx-row={row.index}
 				className={cn(
 					isRowSelected
-						? "bg-primary/25 text-primary font-semibold"
+						? "text-primary font-semibold"
 						: isRowInRange || (!range && selection.cell?.row === row.index + 1)
-							? "bg-primary/20 text-primary"
-							: "bg-muted text-muted-foreground",
+							? "text-primary"
+							: "text-muted-foreground",
 					"relative text-xs border-r select-none font-medium sticky left-0 z-10 flex cursor-pointer justify-center items-center font-mono",
-					databaseStyle && "bg-background text-muted-foreground",
+					databaseStyle && "text-muted-foreground",
 				)}
-				style={{ width: rowNumberWidth }}
+				style={{
+					width: rowNumberWidth,
+					// Opaque so scrolled cells never show through the sticky column.
+					backgroundColor: databaseStyle
+						? "var(--background)"
+						: isRowSelected
+							? "color-mix(in oklab, var(--primary) 25%, var(--muted))"
+							: isRowInRange ||
+									(!range && selection.cell?.row === row.index + 1)
+								? "color-mix(in oklab, var(--primary) 20%, var(--muted))"
+								: "var(--muted)",
+				}}
 				onClick={(e) => {
 					e.stopPropagation();
 					onRowClick(row.index, e.metaKey || e.ctrlKey, e.shiftKey);

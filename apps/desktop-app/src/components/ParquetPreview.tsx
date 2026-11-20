@@ -282,6 +282,7 @@ export function ParquetPreview({ binaryContent }: ParquetPreviewProps) {
 		<DataTable
 			displayData={displayData}
 			displayHeaders={displayHeaders}
+			readOnly
 			queryMode={queryMode}
 			onFilterMode={closeSqlMode}
 			onSqlMode={queryMode === "sql" ? closeSqlMode : openSqlMode}

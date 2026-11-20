@@ -320,7 +320,7 @@ export function SettingsDialog({
 						className="h-auto w-full shrink-0 bg-muted/65 sm:h-full sm:w-44 sm:border-r"
 					>
 						<SidebarContent className="p-1.5 sm:p-2">
-							<SidebarMenu className="flex-row gap-2 sm:flex-col">
+							<SidebarMenu className="flex-row gap-1 sm:flex-col">
 								{sections.map((item) => (
 									<SidebarMenuItem key={item.id} className="min-w-0">
 										<SidebarMenuButton

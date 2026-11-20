@@ -1,12 +1,13 @@
 import {
 	IconKeyboard,
 	IconKeyboardFilled,
+	IconLock,
 	IconPlus,
 	IconSearch,
 	IconSettings,
 } from "@tabler/icons-react";
 import type { ReactNode } from "react";
-import { canShowEditor, PLATFORM_IS_MAC } from "@/constants";
+import { canShowEditor, isReadOnlyFormat, PLATFORM_IS_MAC } from "@/constants";
 import type { Format } from "../../types";
 import {
 	Button,
@@ -71,6 +72,12 @@ export function Toolbar({
 			</Tooltip>
 			<div className="min-w-2 flex-1 self-stretch" data-tauri-drag-region />
 			<div className="flex shrink-0 items-center gap-0.5">
+				{isReadOnlyFormat(format) && (
+					<span className="me-1 flex items-center gap-1 rounded-full border border-border bg-muted/60 px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+						<IconLock className="size-3" aria-hidden="true" />
+						Read-only
+					</span>
+				)}
 				<Tooltip>
 					<TooltipTrigger
 						render={

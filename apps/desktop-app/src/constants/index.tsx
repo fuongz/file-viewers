@@ -38,7 +38,12 @@ export const FORMAT_LANGUAGE: Record<Format, string> = {
 };
 
 export function canShowEditor(format: Format) {
-	return format !== "xlsx" && format !== "sqlite";
+	return format !== "xlsx" && format !== "parquet" && format !== "sqlite";
+}
+
+/** Formats this app can only preview, never write back to disk. */
+export function isReadOnlyFormat(format: Format) {
+	return format === "xlsx" || format === "parquet";
 }
 
 const jsonIcon = (

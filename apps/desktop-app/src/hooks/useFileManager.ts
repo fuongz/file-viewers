@@ -73,11 +73,7 @@ export function useFileManager() {
 
 			setTabs((prev) => {
 				const existing = prev.find((t) => t.path === path);
-				const showEditor =
-					!previewOnly &&
-					canShowEditor(fmt) &&
-					fmt !== "csv" &&
-					fmt !== "parquet";
+				const showEditor = !previewOnly && canShowEditor(fmt) && fmt !== "csv";
 				if (existing) {
 					setActiveTabId(existing.id);
 					return prev.map((t) =>
@@ -200,7 +196,13 @@ export function useFileManager() {
 	const saveFile = useCallback(async () => {
 		const { tabs, activeTabId } = useAppStore.getState();
 		const tab = tabs.find((t) => t.id === activeTabId);
-		if (!tab || tab.format === "sqlite") return;
+		if (
+			!tab ||
+			tab.format === "sqlite" ||
+			tab.format === "xlsx" ||
+			tab.format === "parquet"
+		)
+			return;
 		if (tab.path) {
 			if (!tab.isDirty) return;
 			const current = await diskModifiedAt(tab.path);
@@ -258,7 +260,13 @@ export function useFileManager() {
 	const saveAsFile = useCallback(async (): Promise<boolean> => {
 		const { tabs, activeTabId } = useAppStore.getState();
 		const tab = tabs.find((t) => t.id === activeTabId);
-		if (!tab || tab.format === "sqlite") return false;
+		if (
+			!tab ||
+			tab.format === "sqlite" ||
+			tab.format === "xlsx" ||
+			tab.format === "parquet"
+		)
+			return false;
 		const filePath = await saveDialog(getSaveOptions(tab));
 		if (!filePath) return false;
 		await writeTextFile(filePath, tab.content);
@@ -301,8 +309,7 @@ export function useFileManager() {
 				urlPath.split("/").filter(Boolean).pop() ||
 				parsedUrl.hostname ||
 				"download";
-			const showEditor =
-				canShowEditor(fmt) && fmt !== "csv" && fmt !== "parquet";
+			const showEditor = canShowEditor(fmt) && fmt !== "csv";
 			const openedAt = Date.now();
 
 			setTabs((prev) => {

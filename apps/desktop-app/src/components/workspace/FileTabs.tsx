@@ -7,6 +7,7 @@ import {
 	IconFolder,
 	IconLayoutRows,
 	IconLoader2,
+	IconLock,
 	IconPencil,
 	IconX,
 } from "@tabler/icons-react";
@@ -14,7 +15,12 @@ import { invoke } from "@tauri-apps/api/core";
 import { type FileInfo, stat } from "@tauri-apps/plugin-fs";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { FORMAT_ICONS, REVEAL_LABEL, TAB_SHORTCUT_COUNT } from "@/constants";
+import {
+	FORMAT_ICONS,
+	isReadOnlyFormat,
+	REVEAL_LABEL,
+	TAB_SHORTCUT_COUNT,
+} from "@/constants";
 import { formatBytes } from "@/lib/utils";
 import { useAppStore } from "../../store";
 import type { FileTab } from "../../types";
@@ -312,14 +318,25 @@ export function FileTabs({ busy, onSplitTab, onMerge }: FileTabsProps) {
 											)}
 										</span>
 										<span className="file-tab-label truncate">{tab.name}</span>
-										{shortcutModifier && shortcut && !busy && !draggedId && (
-											<Kbd
-												aria-hidden="true"
-												className="ms-auto h-4 min-w-0 shrink-0 whitespace-nowrap bg-background/80 text-foreground"
-											>
-												{shortcutModifier} {shortcut}
-											</Kbd>
-										)}
+										<span className="ms-auto flex shrink-0 items-center gap-1">
+											{shortcutModifier && shortcut && !busy && !draggedId && (
+												<Kbd
+													aria-hidden="true"
+													className="h-4 min-w-0 shrink-0 whitespace-nowrap bg-background/80 text-foreground"
+												>
+													{shortcutModifier} {shortcut}
+												</Kbd>
+											)}
+											{isReadOnlyFormat(tab.format) && (
+												<span
+													title="Read-only"
+													className="flex shrink-0 items-center text-muted-foreground"
+												>
+													<IconLock className="size-3" aria-hidden="true" />
+													<span className="sr-only">Read-only</span>
+												</span>
+											)}
+										</span>
 									</Tabs.Tab>
 									<PopoverContent
 										side="bottom"

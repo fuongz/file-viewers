@@ -161,7 +161,27 @@ export function DataTableContextMenuContent({
 		);
 	}
 
-	if (readOnly) return null;
+	if (readOnly) {
+		const copyRow = () => {
+			const row = displayData?.[ctxMenu.rowIndex];
+			const headers = columnLabels ?? displayHeaders ?? [];
+			if (!row) return;
+			navigator.clipboard.writeText(
+				headers
+					.map((header, index) => {
+						const value = row[displayHeaders?.[index] ?? header];
+						return value === null || value === undefined ? "" : String(value);
+					})
+					.join("\t"),
+			);
+		};
+		return (
+			<ContextMenuItem onClick={copyRow}>
+				<IconCopy size={13} />
+				Copy row
+			</ContextMenuItem>
+		);
+	}
 
 	const isMulti =
 		(selectedRows?.has(ctxMenu.rowIndex) ?? false) &&

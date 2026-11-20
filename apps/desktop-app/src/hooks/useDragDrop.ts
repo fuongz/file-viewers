@@ -18,12 +18,12 @@ export function useDragDrop(
 					setIsDragOver(true);
 				} else if (type === "drop") {
 					setIsDragOver(false);
-					for (const path of event.payload.paths) {
+					const paths = event.payload.paths.filter((path) => {
 						const ext = path.split(".").pop()?.toLowerCase() ?? "";
-						if (EXT_TO_FORMAT[ext]) {
-							await loadFile(path, { previewOnly: true });
-							break;
-						}
+						return Boolean(EXT_TO_FORMAT[ext]);
+					});
+					for (const path of paths) {
+						await loadFile(path, { previewOnly: true });
 					}
 				} else {
 					setIsDragOver(false);

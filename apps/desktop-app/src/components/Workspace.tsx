@@ -113,7 +113,15 @@ export function Workspace({
 		return (
 			<div className="flex h-full min-h-0 flex-col gap-1.5">
 				{banner}
-				<div className="workspace-card min-h-0 flex-1">{preview}</div>
+				<div
+					className={
+						format === "sqlite"
+							? "min-h-0 flex-1"
+							: "workspace-card min-h-0 flex-1"
+					}
+				>
+					{preview}
+				</div>
 			</div>
 		);
 

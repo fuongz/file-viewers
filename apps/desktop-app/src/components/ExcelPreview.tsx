@@ -1,5 +1,6 @@
 import { Cancel01Icon, FileCorruptIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import { IconLock } from "@tabler/icons-react";
 import { readXlsx } from "hucre/xlsx";
 import { useEffect, useMemo, useState } from "react";
 import { useTableState } from "../hooks/useTableState";
@@ -89,10 +90,9 @@ function SheetTable({
 		<DataTable
 			displayData={displayData}
 			displayHeaders={sheet.headers}
-			hideSqlToggle
+			hideToolbar
+			readOnly
 			queryMode="search"
-			onFilterMode={() => {}}
-			onSqlMode={() => {}}
 			sorting={sorting}
 			onSortingChange={setSorting}
 			globalFilter={globalFilter}
@@ -111,21 +111,26 @@ function SheetTable({
 				</span>
 			}
 			bottomSlot={
-				<div className="flex items-center gap-0 px-2 flex-shrink-0 overflow-x-auto">
+				<div className="flex h-8 shrink-0 items-stretch overflow-x-auto border-t border-border bg-muted/30 px-1">
 					{sheets.map((s, i) => (
 						<button
 							key={i}
 							type="button"
 							onClick={() => onSheetChange(i)}
-							className={`px-3 py-1.5 text-xs cursor-pointer whitespace-nowrap border-t-2 transition-colors bg-transparent ${
+							aria-pressed={i === activeSheet}
+							className={`shrink-0 cursor-pointer border-b-2 px-3 text-xs whitespace-nowrap transition-colors ${
 								i === activeSheet
-									? "border-[var(--accent)] text-foreground font-semibold"
-									: "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"
+									? "border-primary font-semibold text-foreground"
+									: "border-transparent text-muted-foreground hover:text-foreground"
 							}`}
 						>
 							{s.name}
 						</button>
 					))}
+					<span className="ms-auto flex shrink-0 items-center gap-1 self-center px-2 text-[11px] text-muted-foreground">
+						<IconLock className="size-3" aria-hidden="true" />
+						Read-only
+					</span>
 				</div>
 			}
 		/>

@@ -48,7 +48,7 @@ export const PreviewPanel = memo(function PreviewPanel({
 }: PreviewPanelProps) {
 	if (format === "sqlite") {
 		return (
-			<div className="preview-panel">
+			<div className="preview-panel overflow-hidden">
 				<SqlitePreview
 					key={path}
 					path={path}
@@ -67,7 +67,7 @@ export const PreviewPanel = memo(function PreviewPanel({
 	}
 	return (
 		<div className="preview-panel">
-			{format === "markdown" ? (
+			{format === "markdown" || format === "mdx" ? (
 				<MarkdownPreview content={content} isDark={isDark} />
 			) : format === "json" || format === "jsonl" ? (
 				<JsonPreview content={content} format={format} />

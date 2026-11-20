@@ -193,12 +193,12 @@ export function SqlitePreview({
 	return (
 		<ResizablePanelGroup
 			orientation="horizontal"
-			className="h-full min-h-0 gap-0 overflow-hidden bg-background"
+			className="h-full min-h-0 gap-0 overflow-hidden"
 		>
 			<ResizablePanel defaultSize="24%" minSize="180px" maxSize="45%">
 				<aside
 					aria-label="SQLite tables and views"
-					className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-muted/20"
+					className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-background"
 				>
 					<div className="flex shrink-0 flex-col gap-2 border-b border-border p-2">
 						<InputGroup className="h-8 bg-background/60">
@@ -291,7 +291,7 @@ export function SqlitePreview({
 			<ResizableHandle
 				withHandle
 				aria-label="Resize tables and data panels"
-				className="w-3 shrink-0 bg-transparent"
+				className="w-2 shrink-0 bg-transparent"
 			/>
 			<ResizablePanel minSize="50%">
 				<div className="h-full min-h-0 overflow-hidden rounded-lg border border-border bg-background">

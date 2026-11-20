@@ -211,7 +211,6 @@ function ColumnIndicators({ details }: { details: ColumnDetails }) {
 			`${unique ? "Unique index" : "Index"} ${name}${partial ? " (partial)" : ""}`,
 	);
 	const other = [
-		details.notNull ? "NOT NULL" : null,
 		details.defaultValue !== null ? `DEFAULT ${details.defaultValue}` : null,
 	].filter(Boolean);
 	const detailsList = [

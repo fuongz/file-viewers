@@ -168,13 +168,13 @@ export function DataTableHeader({
 					key={hg.id}
 					className={cn(
 						"flex w-full bg-card border-b",
-						databaseStyle && "border-border bg-muted/40",
+						databaseStyle && "border-border bg-muted",
 					)}
 				>
 					<th
 						className={cn(
 							"text-xs font-mono text-muted-foreground bg-muted sticky left-0 z-10 flex justify-center items-center border-r select-none",
-							databaseStyle && "bg-muted/40 font-medium",
+							databaseStyle && "bg-muted font-medium",
 						)}
 						style={{ width: rowNumberWidth }}
 					>
@@ -199,11 +199,16 @@ export function DataTableHeader({
 									position: "relative",
 									alignItems: "center",
 									padding: 0,
+									backgroundColor:
+										selectedCell?.col === header.index + 1
+											? `color-mix(in oklab, var(--primary) 10%, ${databaseStyle ? "var(--muted)" : "var(--card)"})`
+											: undefined,
 								}}
 								className={cn(
 									"select-none border-r border-border",
-									databaseStyle && "font-mono text-xs/relaxed",
-									selectedCell?.col === header.index + 1 ? "bg-primary/5" : "",
+									databaseStyle
+										? "bg-muted font-mono text-xs/relaxed"
+										: "bg-card",
 								)}
 								onContextMenu={() => onColumnContextMenu?.(header.index)}
 							>
