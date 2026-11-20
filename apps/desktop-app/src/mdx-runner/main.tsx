@@ -60,11 +60,26 @@ function buildComponents(source: string) {
 	return components;
 }
 
-/** import/export lines cannot be resolved inside the sandbox. */
+/**
+ * import/export lines cannot be resolved inside the sandbox, so drop them —
+ * but only at module level, never inside fenced code blocks.
+ */
 function stripModuleSyntax(source: string) {
-	return source
-		.replace(/^\s*import\s[^\n]*\n?/gm, "")
-		.replace(/^\s*export\s+(?:default\s+)?[^\n]*\n?/gm, "");
+	let fence: string | null = null;
+	const lines: string[] = [];
+	for (const line of source.split("\n")) {
+		const fenceMatch = line.match(/^\s{0,3}(`{3,}|~{3,})/);
+		if (fenceMatch) {
+			const marker = fenceMatch[1][0];
+			if (fence === null) fence = marker;
+			else if (marker === fence) fence = null;
+			lines.push(line);
+			continue;
+		}
+		if (fence === null && /^\s*(?:import|export)\b/.test(line)) continue;
+		lines.push(line);
+	}
+	return lines.join("\n");
 }
 
 function App() {
