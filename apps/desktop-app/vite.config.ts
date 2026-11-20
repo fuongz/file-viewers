@@ -17,6 +17,12 @@ export default defineConfig(async () => ({
 		// Preserve the previous desktop WebView targets after upgrading Vite.
 		target: ["chrome107", "edge107", "firefox104", "safari16"],
 		chunkSizeWarningLimit: 3000,
+		rollupOptions: {
+			input: {
+				main: resolve(import.meta.dirname, "index.html"),
+				"mdx-runner": resolve(import.meta.dirname, "mdx-runner.html"),
+			},
+		},
 	},
 	optimizeDeps: {
 		exclude: ["@duckdb/duckdb-wasm"],

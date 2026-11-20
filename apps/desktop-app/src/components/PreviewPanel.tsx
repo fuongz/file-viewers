@@ -4,6 +4,7 @@ import { EmptyState } from "./EmptyState";
 import { ExcelPreview } from "./ExcelPreview";
 import { JsonPreview } from "./JsonPreview";
 import { MarkdownPreview } from "./MarkdownPreview";
+import { MdxPreview } from "./MdxPreview";
 import { ParquetPreview } from "./ParquetPreview";
 import { SqlitePreview } from "./SqlitePreview";
 
@@ -67,8 +68,10 @@ export const PreviewPanel = memo(function PreviewPanel({
 	}
 	return (
 		<div className="preview-panel">
-			{format === "markdown" || format === "mdx" ? (
+			{format === "markdown" ? (
 				<MarkdownPreview content={content} isDark={isDark} />
+			) : format === "mdx" ? (
+				<MdxPreview content={content} isDark={isDark} />
 			) : format === "json" || format === "jsonl" ? (
 				<JsonPreview content={content} format={format} />
 			) : format === "xlsx" ? (
