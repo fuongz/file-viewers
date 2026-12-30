@@ -57,6 +57,17 @@ export const Route = createRootRoute({
 			{ rel: "icon", href: "/icon.png" },
 			{ rel: "apple-touch-icon", href: "/icon.png" },
 		],
+		scripts: [
+			{
+				children:
+					"window.traks=window.traks||function(){(window.traks.q=window.traks.q||[]).push(arguments)}",
+			},
+			{
+				src: "https://analytics-collect.phake.app/t.js",
+				defer: true,
+				"data-site": "pb_live_ugueagazh6i5wo7p1tip3ll7",
+			},
+		],
 	}),
 	shellComponent: RootDocument,
 });
